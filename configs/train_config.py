@@ -5,9 +5,9 @@ from transforms import presets
 from optimizer import param_dict
 
 # Commonly changed training configurations
-num_epochs = 12   # train epochs
+num_epochs = 10   # train epochs
 batch_size = 2    # total_batch_size = #GPU x batch_size
-num_workers = 4   # workers for pytorch DataLoader
+num_workers = 2   # workers for pytorch DataLoader
 pin_memory = True # whether pin_memory for pytorch DataLoader
 print_freq = 50   # frequency to print logs
 starting_epoch = 0
@@ -17,17 +17,17 @@ output_dir = None  # path to save checkpoints, default for None: checkpoints/{mo
 find_unused_parameters = False  # useful for debugging distributed training
 
 # define dataset for train
-coco_path = "data/coco"  # /PATH/TO/YOUR/COCODIR
+coco_path = "dave"  # /PATH/TO/DAVE
 train_transform = presets.detr  # see transforms/presets to choose a transform
 train_dataset = CocoDetection(
-    img_folder=f"{coco_path}/train2017",
-    ann_file=f"{coco_path}/annotations/instances_train2017.json",
+    img_folder=f"{coco_path}/frames",
+    ann_file=f"{coco_path}/dave_detection_annotations_train.json",
     transforms=train_transform,
     train=True,
 )
 test_dataset = CocoDetection(
-    img_folder=f"{coco_path}/val2017",
-    ann_file=f"{coco_path}/annotations/instances_val2017.json",
+    img_folder=f"{coco_path}/frames",
+    ann_file=f"{coco_path}/dave_detection_annotations_val.json",
     transforms=None,  # the eval_transform is integrated in the model
 )
 
